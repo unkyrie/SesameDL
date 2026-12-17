@@ -1,21 +1,90 @@
-# SesameDL
+# video-downloader（SesameDL）
 
-简洁美观的多站点视频下载工具（Windows，基于 yt-dlp / Electron）。
+> Windows 桌面端视频下载工具。
+> 项目仓库名：`video-downloader`　软件名：**SesameDL**　当前版本：**1.0.0**
 
-## 下载
+---
 
-- 安装版（推荐）：[SesameDL-Setup-1.0.0.exe](https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Setup-1.0.0.exe)
-- 便携版（免安装）：[SesameDL-Portable-1.0.0.exe](https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Portable-1.0.0.exe)
+## 一、下载
 
-## 更新清单
+| 版本 | 文件 | 适用场景 |
+| --- | --- | --- |
+| 安装版（推荐） | [SesameDL-Setup-1.0.0.exe](https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Setup-1.0.0.exe) | 自动创建桌面与开始菜单快捷方式，支持自定义安装目录 |
+| 便携版（免安装） | [SesameDL-Portable-1.0.0.exe](https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Portable-1.0.0.exe) | 单文件双击即用，不写系统安装记录，适合放 U 盘或临时使用 |
 
-软件启动时会读取本仓库的 `version.json` 检测新版本：
+- 系统要求：Windows 10 / 11 64 位。
+- 更新清单：`https://raw.githubusercontent.com/unkyrie/video-downloader/main/version.json`（软件启动后会读取该清单，发现新版本时弹窗提示）。
 
-https://raw.githubusercontent.com/unkyrie/video-downloader/main/version.json
+---
 
-## 1.0.0 正式版
+## 二、用途与功能
+
+SesameDL 是一个**本地运行**的视频下载辅助工具：把用户主动提供的公开视频页面链接交给本地下载引擎处理，保存到用户指定的文件夹。所有解析与下载都在本机完成，不经过任何第三方服务器中转。
+
+主要功能：
+
+- 粘贴链接解析视频信息并选择画质下载；
+- 多任务下载队列、进度显示、暂停/取消与断点续传；
+- 自定义保存目录、下载限速（不限速 / KB/s / MB/s）、HTTP 代理设置；
+- 下载历史记录、完成系统通知、剪贴板链接识别；
+- 浅色 / 深色主题切换；
+- 首次使用引导、使用指南与风险提示；
+- 应用内检查新版本、检查下载引擎更新。
+
+> 本软件仅用于下载**属于自己的、已获授权的、或法律法规与平台规则明确允许保存的内容**（例如自己的作品、公开授权的素材、可合法离线保存的课程等）。软件不内置任何视频、音乐或其他内容资源。
+
+---
+
+## 三、软件构成（技术架构）
+
+SesameDL 基于 Electron 构建，界面采用原生 HTML / CSS / JavaScript，无前端框架。整体由以下部分组成：
+
+| 层级 | 组件 / 文件 | 说明 |
+| --- | --- | --- |
+| 桌面外壳 | Electron 33（Chromium + Node.js 22） | 提供窗口、渲染引擎与本地 Node.js 运行环境，只加载本地页面 |
+| 主进程 | `main.js` | 窗口与主题管理、IPC 通信、调用外部进程、解析下载进度、维护下载队列与取消逻辑、读写本地配置、检查版本更新等 |
+| 预加载脚本 | `preload.js` | 通过 `contextBridge` 向渲染层安全暴露 `window.api`，隔离 Node.js 环境 |
+| 渲染层 | `renderer/index.html`、`renderer/styles.css`、`renderer/renderer.js` | 全部界面与交互逻辑，原生前端实现 |
+| 下载引擎 | `tools/yt-dlp.exe` | 负责解析页面信息并执行实际下载，随包分发 |
+| 音视频处理 | `tools/ffmpeg.exe` | 用于分离视频与音频轨道的合并、转封装等本地处理 |
+| 脚本运行时 | `tools/deno.exe` | 为下载引擎部分站点的解析脚本提供运行时支持 |
+| 通信依赖 | `ws` | 在本机范围内与本地浏览器调试接口通信，用于同步用户已登录的浏览器会话 Cookie |
+| 打包与分发 | electron-builder、Inno Setup、GitHub Releases | electron-builder 生成未打包目录与便携版；Inno Setup 生成安装版；更新清单 `version.json` 托管在 GitHub |
+
+### 数据与隐私
+
+- 用户配置、下载历史、Cookie 文件等均保存在本机 `%APPDATA%\视频下载器` 目录，不会上传到任何服务器；
+- 软件启动时仅访问 GitHub 的 `version.json` 检查新版本，以及按需访问用户输入的下载链接；
+- 下载的视频文件仅保存在用户自行选择的本地目录。
+
+---
+
+## 四、使用方法
+
+1. 下载并运行安装版（或直接运行便携版）；
+2. 首次使用按界面提示阅读并确认使用须知；
+3. 复制视频页面链接，在软件中粘贴并解析；
+4. 选择画质与保存目录，点击下载；
+5. 下载完成后可在界面打开文件或文件夹。
+
+---
+
+## 五、更新日志
+
+### 1.0.0 正式版
 
 1. 软件正式更名为 SesameDL，全新芝麻图标；
 2. 限速改为「不限速 / 自定义（KB/s、MB/s）」点选模式；
 3. 更新检测在发现新版本时弹出，支持「以后不再提示」（仅对当前版本生效，升级后恢复提示）；
 4. 使用指南、代理、检查更新入口移至首页。
+
+---
+
+## 六、免责声明与合规提示
+
+1. **仅限合法用途**：本软件仅供个人学习、研究及合法获取自有/授权内容使用。使用者应自行确认下载行为符合《中华人民共和国著作权法》等相关法律法规以及目标网站的服务条款。
+2. **禁止用途**：不得使用本软件下载、存储或传播任何侵犯他人著作权、商业秘密或其他合法权益的内容，不得用于传播淫秽色情、暴力、恐怖、赌博及其他违法违规信息。
+3. **责任自负**：软件按「现状」提供，不附带任何明示或默示的担保。因使用或无法使用本软件产生的任何直接或间接损失、版权纠纷、平台处罚或其他法律责任，均由使用者自行承担；作者不承担任何责任。
+4. **不提供内容与会员破解**：本软件不内置、不托管、不分发任何视频或音频资源，不提供付费内容、会员权益或版权保护措施的破解功能。
+5. **第三方组件**：本软件集成了以下第三方组件，其著作权与许可证归各自作者所有：Electron（MIT）、yt-dlp（Unlicense）、FFmpeg（GPL / LGPL，具体取决于构建版本）、Deno（MIT）、ws（MIT）。使用与再分发时应遵守对应开源许可证。
+6. **侵权处理**：如权利人认为本项目存在侵权内容，请通过本仓库的 Issues 联系，核实后将及时处理。
