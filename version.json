@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
-  "url": "https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Setup-1.0.0.exe",
-  "notes": "SesameDL 1.0.0 正式版：\n1. 软件正式更名为 SesameDL，全新芝麻图标；\n2. 限速改为「不限速 / 自定义（KB/s、MB/s）」点选模式；\n3. 更新检测在发现新版本时弹出，支持「以后不再提示」（仅对当前版本生效，升级后恢复提示）；\n4. 使用指南、代理、检查更新入口移至首页。"
+  "version": "1.1.0",
+  "url": "https://github.com/unkyrie/video-downloader/releases/download/v1.1.0/SesameDL-Setup-1.1.0.exe",
+  "notes": "SesameDL 1.1.0 正式版：\n1. FFmpeg 与 Deno 改为首次使用时按需下载（两个选项默认勾选），安装包体积减小约 50 MB；\n2. 安装包仅内置下载引擎 yt-dlp，界面新增「下载运行组件」窗口，支持看到下载进度；\n3. 使用指南与关于页面同步更新。"
 }
