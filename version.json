@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0-beta",
-  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.2.0-beta/SesameDL-Setup-1.2.0-beta.exe",
-  "sha256": "44986635a8aab2670abe1b719ceff25124c70a3a500765f37e024199b17f5cba",
-  "size": 98827136,
-  "notes": "SesameDL 1.2.0-beta 测试版：\n1. 改为 NSIS 安装版，支持在应用内检查更新、校验发布者签名（Ed25519）与安装包 SHA-256 后静默安装并重启；\n2. 配置目录迁移至 %APPDATA%\\SesameDL，首次启动自动复制旧目录数据且不覆盖已有配置、保留旧目录；\n3. 实时网速监控改用 Windows 原生 typeperf，降低后台资源占用，不可用时自动回退；\n4. 首页任务列表改为右侧抽屉，新增任务数量徽标与空状态；\n5. 设置分类收拢为 5 类，移除手动保存按钮，代理/主题/限速等修改即时保存并给出反馈；\n6. 补充多尺寸应用图标、键盘焦点样式、弹窗 Esc 关闭与焦点锁定、输入法回车保护；\n7. 新增单元测试、界面冒烟测试、Edge 清理回归与 16 轮压力测试，清理开发残留文件；\n8. 修复设置页「检查引擎更新 / 检查新版本」进度与结果只显示在首页的问题，改为在设置卡片内即时显示；\n9. 移除标题栏「专业视频下载工具」副标题；\n10. 更新风险提示版本，升级后重新弹出使用前风险提示、法律风险与免责声明；\n11. 优化当前任务状态文字布局：长标题自动换行完整显示，不再截断遮挡后续状态与错误信息；\n12. 在下载进度条下方新增实时流程说明：显示正在下载的媒体流、合并音视频、重封装 MP4（+faststart）等最终打包阶段，并在后处理期间显示动态进度条提示；\n13. 修复流程说明事件未透传到界面导致已开始下载仍显示“正在启动”的问题。",
+  "version": "1.3.0-beta",
+  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.3.0-beta/SesameDL-Setup-1.3.0-beta.exe",
+  "sha256": "7e8429a06b3504e9445b9d2d2d24f50a28ff00779bbc35fd8dba1438c6a8bacb",
+  "size": 98837317,
+  "notes": "SesameDL 1.3.0-beta 测试版：\n1. 新增通用解析管线（lib/resolver-core.js）：统一处理链接提取、URL 规范化、媒体候选识别、清晰度解析与错误分类；\n2. 任意裸域名链接可识别；自动尝试原链接与清理锚点 / 追踪参数后的变体，同时保留单页应用 #/ 路由；\n3. 新增静态网页解析：抓取页面 HTML，识别 video/source、Open Graph 视频、JSON-LD VideoObject 与源码中的媒体地址；\n4. 新增直链媒体支持：MP4 / WebM / MOV / FLV / MKV 等文件、HLS .m3u8（含 master 多清晰度解析）与 DASH .mpd 可直接探测和下载；\n5. 新增 Edge / DevTools 协议浏览器网络嗅探兜底：动态 JavaScript 页面自动捕获真实视频请求，支持透传 Referer / Origin / Cookie / User-Agent 与 HLS 清晰度识别；\n6. 新增 Archive.org 专项处理：单视频详情页直接解析；合集页明确提示并列出示例条目，不再误报“无法识别的链接”；\n7. 下载引擎统一补充 --ffmpeg-location，直链捕获媒体使用最合适格式下载，HLS / DASH 自动选择档位并重封装 MP4；\n8. 错误分类更明确：区分 404 页面、需要登录、地区限制、DRM 保护、合集页、页面无媒体等情况，无媒体页面提示将在下载时自动尝试浏览器嗅探；\n9. 新增解析器单元测试（9 项）与 Electron 集成测试（10 项，覆盖静态 HTML、JSON-LD、404、无媒体页面、Archive 合集、直链下载、动态 JS 浏览器嗅探下载、HLS 清晰度探测与下载）；\n10. 清理逻辑兼容新的嗅探临时浏览器配置目录 SesameDL-sniff-*，异常退出后可自动回收残留 Edge 进程。",
   "alg": "ed25519",
-  "signature": "UH4lAiPck15WOKgSS4nfMHHo9wloqadRZy01nSPqrvkqm9NKFMxbNZl6wB09Jzikde6w1tKWluuV/KBJfsEICQ=="
+  "signature": "ekUNfdTwKHJgjfaHb9R2l/1/Hyn/KBCLYAPcelo0tYlO90Ou+5bqTQ5YabxgMG9KbCjTO77iq/9rjAfPp0JIBw=="
 }
