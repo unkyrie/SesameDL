@@ -1,7 +1,7 @@
 # SesameDL
 
 > Windows 桌面端视频下载工具。
-> 软件名：**SesameDL**　仓库：`unkyrie/SesameDL`　当前版本：**1.1.1**
+> 软件名：**SesameDL**　仓库：`unkyrie/SesameDL`　当前版本：**1.1.0**
 
 ---
 
@@ -24,8 +24,8 @@
 
 | 版本 | 文件 | 体积 | 适用场景 |
 | --- | --- | --- | --- |
-| 安装版（推荐） | [SesameDL-Setup-1.1.1.exe](https://github.com/unkyrie/SesameDL/releases/download/v1.1.1/SesameDL-Setup-1.1.1.exe) | 约 94.0 MB | 自动创建桌面与开始菜单快捷方式，支持自定义安装目录 |
-| 便携版（免安装） | [SesameDL-Portable-1.1.1.exe](https://github.com/unkyrie/SesameDL/releases/download/v1.1.1/SesameDL-Portable-1.1.1.exe) | 约 86.9 MB | 单文件双击即用，不写系统安装记录，适合放 U 盘或临时使用 |
+| 安装版（推荐） | [SesameDL-Setup-1.1.0.exe](https://github.com/unkyrie/SesameDL/releases/download/v1.1.0/SesameDL-Setup-1.1.0.exe) | 约 94.0 MB | 自动创建桌面与开始菜单快捷方式，支持自定义安装目录 |
+| 便携版（免安装） | [SesameDL-Portable-1.1.0.exe](https://github.com/unkyrie/SesameDL/releases/download/v1.1.0/SesameDL-Portable-1.1.0.exe) | 约 86.9 MB | 单文件双击即用，不写系统安装记录，适合放 U 盘或临时使用 |
 
 - 系统要求：Windows 10 / 11 64 位。
 - 更新清单：`https://raw.githubusercontent.com/unkyrie/SesameDL/main/version.json`（软件启动后会读取该清单，发现新版本时弹窗提示）。
@@ -131,11 +131,6 @@ SesameDL 基于 Electron 构建，界面采用原生 HTML / CSS / JavaScript，�
 ---
 
 ## 六、更新日志
-
-### 1.1.1
-
-1. 项目仓库更名为 SesameDL，更新清单与下载地址同步更新；
-2. 功能与 1.1.0 相同。
 
 ### 1.1.0
 
