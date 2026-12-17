@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
-  "url": "https://github.com/unkyrie/video-downloader/releases/download/v1.3.0/SesameDL-Setup-1.3.0.exe",
-  "notes": "1. 软件更名为 SesameDL；2. 全新芝麻图标；3. 限速改为「不限速 / 自定义（KB/s、MB/s）」点选模式；4. 更新检测与「以后不再提示」按版本生效；5. 使用指南、代理、检查更新入口移至首页。"
+  "version": "1.0.0",
+  "url": "https://github.com/unkyrie/video-downloader/releases/download/v1.0.0/SesameDL-Setup-1.0.0.exe",
+  "notes": "SesameDL 1.0.0 正式版：\n1. 软件正式更名为 SesameDL，全新芝麻图标；\n2. 限速改为「不限速 / 自定义（KB/s、MB/s）」点选模式；\n3. 更新检测在发现新版本时弹出，支持「以后不再提示」（仅对当前版本生效，升级后恢复提示）；\n4. 使用指南、代理、检查更新入口移至首页。"
 }
