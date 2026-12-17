@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.1.0/SesameDL-Setup-1.1.0.exe",
-  "sha256": "cca53286317c49289716032d43ef48a8edc9446c6ad122c9d96a5cd427acdc01",
-  "notes": "SesameDL 1.1.0 正式版：\n1. FFmpeg 与 Deno 改为首次使用时按需下载（两个选项默认勾选），安装包体积减小约 50 MB；\n2. 安装包仅内置下载引擎 yt-dlp，界面新增「下载运行组件」窗口，支持看到下载进度；\n3. 使用指南与关于页面同步更新。"
+  "version": "1.1.1",
+  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.1.1/SesameDL-Setup-1.1.1.exe",
+  "sha256": "6848cdd3a4f29938215c6da6cdae8ca2e5442aca7cb94325fb456e1cf10ba80b",
+  "notes": "SesameDL 1.1.1：\n1. 安装版支持应用内静默更新（自动下载并校验 SHA-256，退出后静默安装并重启；便携版因无法覆盖自身，需手动下载新版）；\n2. 全新安装后首次启动强制弹出风险提示与免责声明，并修复此前首次安装未弹窗的问题；\n3. 粘贴链接后自动显示视频标题，画质提示条常亮并显示所选档位实际下载分辨率；\n4. 多链接时可选择解析全部视频的实际画质；\n5. 多任务下载时显示当前下载的是第几个视频及视频标题；\n6. 剪贴板检测到新链接且已有链接时，询问替换、增添或不粘贴。"
 }
