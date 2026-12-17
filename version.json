@@ -1,5 +1,6 @@
 {
   "version": "1.1.0",
   "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.1.0/SesameDL-Setup-1.1.0.exe",
+  "sha256": "cca53286317c49289716032d43ef48a8edc9446c6ad122c9d96a5cd427acdc01",
   "notes": "SesameDL 1.1.0 正式版：\n1. FFmpeg 与 Deno 改为首次使用时按需下载（两个选项默认勾选），安装包体积减小约 50 MB；\n2. 安装包仅内置下载引擎 yt-dlp，界面新增「下载运行组件」窗口，支持看到下载进度；\n3. 使用指南与关于页面同步更新。"
 }
