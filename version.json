@@ -1,9 +1,9 @@
 {
-  "version": "1.3.1-beta",
-  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.3.1-beta/SesameDL-Setup-1.3.1-beta.exe",
-  "sha256": "ae5a5b831e622574953a1f5b72770e257229241b61c4d850d855f6b0a931c80c",
-  "size": 98837383,
-  "notes": "SesameDL 1.3.1-beta 测试版更新：\n1. 修复免责风险弹窗：风险提示版本升级到第 6 版，升级安装后会重新弹出；未勾选“以后不再提示”时每次启动都会展示，勾选后才会长期免提示；\n2. 修复长标题文字显示：视频标题、画质/错误提示、当前任务状态与任务列表标题全部完整换行显示，不再截断遮挡后续信息；\n3. 解析器兜底链接标签显示长度由 64 字提升至 160 字，减少长链接被截断的情况。\n包含 1.3.0-beta 全部通用解析、静态 HTML / 直链 / HLS / DASH 嗅探、Edge 浏览器网络嗅探兜底与 Archive.org 合集识别能力。",
+  "version": "1.3.2-beta",
+  "url": "https://github.com/unkyrie/SesameDL/releases/download/v1.3.2-beta/SesameDL-Setup-1.3.2-beta.exe",
+  "sha256": "73cc9c559ef4698cad95715456b9d968179b9111a977f6a9158cb8c2b4c25fe3",
+  "size": 98852701,
+  "notes": "SesameDL 1.3.2-beta 测试版更新：\n1. 新增站点级自动登录与会话复用：在「设置 → 账号与登录」中打开浏览器登录一次，软件加密保存该站点的 Cookie、LocalStorage 与 Authorization 令牌，后续下载、视频探测及浏览器嗅探自动携带；\n2. 支持同一站点多账号独立保存与切换、账号重命名、单账号清除；新增可选的低频会话保活（默认关闭，每 6 小时访问一次站点主页）；\n3. 下载或解析识别到需要登录时自动标记对应站点失效，并记录失败任务；完成重新登录后自动重试刚才失败的任务；\n4. 优化登录态有效期算法：只按登录相关 Cookie 保守计算，排除偏好 / 统计 / 反爬 Cookie；区分「本地有效 / 待在线验证」与「在线验证正常」，「刷新状态」会真实请求站点，遇到 401/403 或跳转登录页立即判失效；\n5. 修复「刷新状态」在浏览器资料里没有 Cookie 时误清空已保存登录态、显示 0 条 Cookie 并判失效的问题；增强浏览器 Cookie 读取兼容性，会话级 Cookie 保留在加密仓库中；\n6. 优化设置页交互：设置页、弹窗或输入框聚焦时剪贴板监测不再抢占首页输入框或弹出粘贴询问框；登录、保活、刷新状态等操作反馈统一显示在设置页内；保活按钮执行中状态正确恢复；\n7. 新增站点会话 P0 / P1 / P2、重登自动重试、有效期与在线验证、交互优化等多组自动化测试。\n包含 1.3.1-beta 全部能力与修复。",
   "alg": "ed25519",
-  "signature": "Cg+Jxr75npjlE5yT2oA/gOISUoqAA9TVDYDr0Pr652P+ULoN9Diyu3EX4BsEAMVA26rlOvjrz01q6n4AGefKBg=="
+  "signature": "5oLI2IRJwzyp0z5fyw+A2iEWdzhJReAEVCmWkCfbMAFeo5DD9OtOyvq64d4SL7l2m8+QTopIQ4bVxljwtnF1Bw=="
 }
